@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkPham | Find Your Perfect Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">Link<span>Pham.</span></h2>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#properties">Find Properties</a></li>
+            <li><a href="#list">List Property</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="login-btn" onclick="showLogin()">
+            Login / Sign Up
+        </button>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">YOUR HOME, YOUR FUTURE</p>
+        <h1>Find Your Perfect Place to Call Home.</h1>
+        <p>Discover properties that match your lifestyle and budget.</p>
+
+        <a href="#properties" class="main-btn">Explore Properties</a>
+    </div>
+</section>
+
+<section class="search-section">
+    <h2>Find Your Dream Property</h2>
+
+    <div class="search-box">
+        <input type="text" id="location"
+            placeholder="Enter city or location">
+
+        <select id="propertyType">
+            <option value="all">All Property Types</option>
+            <option value="Apartment">Apartment</option>
+            <option value="House">House</option>
+            <option value="Villa">Villa</option>
+        </select>
+
+        <select id="budget">
+            <option value="all">Any Budget</option>
+            <option value="10000">Under ₹10,000</option>
+            <option value="20000">Under ₹20,000</option>
+            <option value="30000">Under ₹30,000</option>
+        </select>
+
+        <button onclick="searchProperties()">Search</button>
+    </div>
+</section>
+
+<section class="properties" id="properties">
+    <div class="section-heading">
+        <h2>Featured Properties</h2>
+        <p>Explore some of our handpicked properties.</p>
+    </div>
+
+    <div class="property-container" id="propertyContainer">
+
+        <div class="property-card"
+            data-location="silchar"
+            data-type="Apartment"
+            data-price="8000">
+
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+                alt="Modern apartment">
+
+            <div class="property-info">
+                <h3>Modern Apartment</h3>
+                <p>Silchar, Assam</p>
+                <h4>₹8,000 / month</h4>
+                <button onclick="viewProperty('Modern Apartment')">
+                    View Details
+                </button>
+                <button class="save-btn"
+                    onclick="saveProperty('Modern Apartment')">
+                    ♡ Save
+                </button>
+            </div>
+        </div>
+
+        <div class="property-card"
+            data-location="guwahati"
+            data-type="House"
+            data-price="15000">
+
+            <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800"
+                alt="Beautiful house">
+
+            <div class="property-info">
+                <h3>Beautiful Family House</h3>
+                <p>Guwahati, Assam</p>
+                <h4>₹15,000 / month</h4>
+                <button onclick="viewProperty('Beautiful Family House')">
+                    View Details
+                </button>
+                <button class="save-btn"
+                    onclick="saveProperty('Beautiful Family House')">
+                    ♡ Save
+                </button>
+            </div>
+        </div>
+
+        <div class="property-card"
+            data-location="shillong"
+            data-type="Villa"
+            data-price="25000">
+
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800"
+                alt="Luxury villa">
+
+            <div class="property-info">
+                <h3>Luxury Villa</h3>
+                <p>Shillong, Meghalaya</p>
+                <h4>₹25,000 / month</h4>
+                <button onclick="viewProperty('Luxury Villa')">
+                    View Details
+                </button>
+                <button class="save-btn"
+                    onclick="saveProperty('Luxury Villa')">
+                    ♡ Save
+                </button>
+            </div>
+        </div>
+
+    </div>
+    <p id="noResults" hidden>No properties found. Try another search.</p>
+</section>
+
+<section class="list-section" id="list">
+    <h2>Want to List Your Property?</h2>
+    <p>Connect with potential tenants and showcase your property.</p>
+
+    <form id="propertyForm">
+        <input type="text" placeholder="Owner Name" required>
+        <input type="text" placeholder="Property Location" required>
+        <input type="number" placeholder="Monthly Rent (₹)" required>
+
+        <select required>
+            <option value="">Select Property Type</option>
+            <option>Apartment</option>
+            <option>House</option>
+            <option>Villa</option>
+        </select>
+
+        <button type="submit">Submit Property</button>
+    </form>
+</section>
+
+<section class="about" id="about">
+    <h2>About LinkPham</h2>
+    <p>
+        LinkPham is a property discovery platform designed to make
+        finding and listing properties easier. Our goal is to connect
+        property owners and people looking for their perfect home
+        through a simple and user-friendly experience.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Get in Touch</h2>
+    <p>Have questions? Send us an enquiry.</p>
+
+    <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Write your message..." required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <h2>LinkPham.</h2>
+    <p>Find your place. Build your future.</p>
+    <p>© 2027 LinkPham. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
